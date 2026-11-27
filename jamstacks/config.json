@@ -1,0 +1,19 @@
+{
+  "name": "Fernlight Nursery",
+  "description": "A glasshouse-bench theme for plant nurseries and garden centres: seasonal stock as grease-pencil stake tags in terracotta pots with stock status and arrival dates, a plants-for-your-spot finder for local soil, sun and water, a planting calendar seed tray, delivery zones on a docket with van and truck rules, yard hours with an open-now line and a Jamstacks contact component for stock enquiries.",
+  "tech": "next",
+  "type": "nursery",
+  "style": "botanical",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

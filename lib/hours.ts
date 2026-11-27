@@ -1,6 +1,7 @@
-/** Optional weekly opening-hours model. Time zone stays in site.config.json. */
+/** Weekly opening-hours and holiday special-date model. Time zone stays in site.config.json. */
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;
 export type Day = typeof DAYS[number];
+
 export interface OpeningHours {
   /** Every weekday occurs exactly once. */
   day: Day;
@@ -9,39 +10,188 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
-const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
-const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
-export function validateHours(hours: readonly OpeningHours[]): void {
+
+export interface SpecialDate {
+  /** ISO calendar date YYYY-MM-DD in the business time zone. */
+  date: string;
+  /** True when the yard is closed all day. */
+  closed: boolean;
+  /** Inclusive local HH:MM when open with special hours. */
+  opens?: string;
+  /** Exclusive local HH:MM when open with special hours. */
+  closes?: string;
+  /** Short holiday or reason label (e.g. 'Christmas'). */
+  note: string;
+}
+
+const CLOCK = /^([01]\d|2[0-3]):[0-5]\d$/;
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const CLOSES_SOON_MINUTES = 30;
+
+const toMinutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+
+/** Format 24-hour HH:MM into compact 12-hour text (e.g. '08:00' -> '8 am', '17:30' -> '5:30 pm'). */
+export function formatClock12(hhmm: string): string {
+  const hour24 = Number(hhmm.slice(0, 2));
+  const minute = Number(hhmm.slice(3));
+  const period = hour24 >= 12 ? 'pm' : 'am';
+  const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+  return minute === 0 ? `${hour12} ${period}` : `${hour12}:${String(minute).padStart(2, '0')} ${period}`;
+}
+
+function isValidIsoDate(value: string): boolean {
+  const match = ISO_DATE.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+}
+
+function addDaysIso(year: number, month: number, day: number, offset: number): string {
+  const d = new Date(Date.UTC(year, month - 1, day + offset));
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${dd}`;
+}
+
+export function validateHours(hours: readonly OpeningHours[], specialDates: readonly SpecialDate[] = []): void {
   for (const day of DAYS) {
     const matches = hours.filter(entry => entry.day === day);
     if (matches.length !== 1) throw new Error(`hours: ${day} must occur exactly once`);
     const { opens, closes } = matches[0];
     if (opens === undefined && closes === undefined) continue;
-    if (!opens || !closes || !clock.test(opens) || !clock.test(closes) || minutes(opens) >= minutes(closes)) {
+    if (!opens || !closes || !CLOCK.test(opens) || !CLOCK.test(closes) || toMinutes(opens) >= toMinutes(closes)) {
       throw new Error(`hours: ${day} needs HH:MM opening before closing; overnight service is unsupported`);
     }
   }
   if (hours.length !== 7) throw new Error('hours: expected seven weekdays');
+
+  const seenDates = new Set<string>();
+  for (const special of specialDates) {
+    if (!isValidIsoDate(special.date)) {
+      throw new Error(`specialDates (${special.date}): must be a valid ISO date YYYY-MM-DD`);
+    }
+    if (seenDates.has(special.date)) {
+      throw new Error(`specialDates (${special.date}): duplicate date`);
+    }
+    seenDates.add(special.date);
+    if (!special.note.trim()) {
+      throw new Error(`specialDates (${special.date}): note is required`);
+    }
+    if (special.closed) {
+      if (special.opens !== undefined || special.closes !== undefined) {
+        throw new Error(`specialDates (${special.date}): closed dates must omit opens/closes`);
+      }
+    } else {
+      if (
+        !special.opens ||
+        !special.closes ||
+        !CLOCK.test(special.opens) ||
+        !CLOCK.test(special.closes) ||
+        toMinutes(special.opens) >= toMinutes(special.closes)
+      ) {
+        throw new Error(`specialDates (${special.date}): open special date needs valid HH:MM opens before closes`);
+      }
+    }
+  }
 }
+
+export interface OpenState {
+  status: 'neutral' | 'open' | 'closing-soon' | 'closed';
+  label: string;
+}
+
 /** Browser callers supply the clock; build/static views never compute current availability. */
-export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()): string {
-  const fallback = 'See opening hours';
+export function openingState(
+  hours: readonly OpeningHours[],
+  timeZone: string,
+  now = new Date(),
+  specialDates: readonly SpecialDate[] = [],
+): OpenState {
+  const fallback: OpenState = { status: 'neutral', label: 'Yard hours' };
   if (!timeZone) return fallback;
-  validateHours(hours);
+  validateHours(hours, specialDates);
+
   let parts: Intl.DateTimeFormatPart[];
   try {
-    parts = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now);
-  } catch { return fallback; }
-  const part = (type: string) => parts.find(entry => entry.type === type)?.value ?? '';
-  const index = DAYS.indexOf(part('weekday') as Day);
-  if (index < 0) return fallback;
-  const current = Number(part('hour')) * 60 + Number(part('minute'));
-  const today = hours.find(entry => entry.day === DAYS[index])!;
-  if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) return `Open now · until ${today.closes}`;
-  for (let offset = 0; offset <= 7; offset++) {
-    const day = DAYS[(index + offset) % 7];
-    const entry = hours.find(value => value.day === day)!;
-    if (entry.opens && (offset > 0 || current < minutes(entry.opens))) return `Closed · opens ${offset === 0 ? 'today' : day} at ${entry.opens}`;
+    parts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      weekday: 'long',
+      hour: 'numeric',
+      minute: 'numeric',
+      hourCycle: 'h23',
+    }).formatToParts(now);
+  } catch {
+    return fallback;
   }
-  return 'Closed · see opening hours';
+
+  const part = (type: string) => parts.find(entry => entry.type === type)?.value ?? '';
+  const dayIndex = DAYS.indexOf(part('weekday') as Day);
+  if (dayIndex < 0) return fallback;
+
+  const year = Number(part('year'));
+  const month = Number(part('month'));
+  const dayNum = Number(part('day'));
+  const hour = Number(part('hour')) % 24;
+  const minute = Number(part('minute'));
+  const current = hour * 60 + minute;
+
+  const specialByDate = new Map(specialDates.map(s => [s.date, s]));
+  const todayIso = addDaysIso(year, month, dayNum, 0);
+  const todaySpecial = specialByDate.get(todayIso);
+
+  if (todaySpecial?.closed) {
+    return { status: 'closed', label: `Closed today for ${todaySpecial.note}` };
+  }
+
+  const todayRegular = hours.find(entry => entry.day === DAYS[dayIndex])!;
+  const todayOpens = todaySpecial ? todaySpecial.opens : todayRegular.opens;
+  const todayCloses = todaySpecial ? todaySpecial.closes : todayRegular.closes;
+
+  if (todayOpens && todayCloses) {
+    const openMin = toMinutes(todayOpens);
+    const closeMin = toMinutes(todayCloses);
+    if (current >= openMin && current < closeMin) {
+      if (closeMin - current <= CLOSES_SOON_MINUTES) {
+        return { status: 'closing-soon', label: `Closes soon · ${formatClock12(todayCloses)}` };
+      }
+      return { status: 'open', label: `Open now · until ${formatClock12(todayCloses)}` };
+    }
+    if (current < openMin) {
+      return { status: 'closed', label: `Closed · opens ${formatClock12(todayOpens)} today` };
+    }
+  }
+
+  for (let offset = 1; offset <= 14; offset++) {
+    const nextIso = addDaysIso(year, month, dayNum, offset);
+    const nextDayName = DAYS[(dayIndex + offset) % 7];
+    const nextSpecial = specialByDate.get(nextIso);
+    if (nextSpecial) {
+      if (!nextSpecial.closed && nextSpecial.opens) {
+        return { status: 'closed', label: `Closed · opens ${formatClock12(nextSpecial.opens)} ${nextDayName}` };
+      }
+      continue;
+    }
+    const nextRegular = hours.find(entry => entry.day === nextDayName)!;
+    if (nextRegular.opens) {
+      return { status: 'closed', label: `Closed · opens ${formatClock12(nextRegular.opens)} ${nextDayName}` };
+    }
+  }
+
+  return { status: 'closed', label: 'Closed · see yard hours' };
+}
+
+export function openingLabel(
+  hours: readonly OpeningHours[],
+  timeZone: string,
+  now = new Date(),
+  specialDates: readonly SpecialDate[] = [],
+): string {
+  return openingState(hours, timeZone, now, specialDates).label;
 }

@@ -1,3 +1,7 @@
+import '@fontsource-variable/besley';
+import '@fontsource-variable/besley/wght-italic.css';
+import '@fontsource-variable/gantari';
+import '@fontsource/just-another-hand';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ThemeProvider } from 'jamstacks';
@@ -12,17 +16,33 @@ export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
   description: site.description || business.introduction,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
-  openGraph: { type: 'website', siteName: business.name, title: business.name,
-    description: site.description || business.introduction },
-  twitter: { card: 'summary' },
+  openGraph: {
+    type: 'website',
+    siteName: business.name,
+    title: business.name,
+    description: site.description || business.introduction,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${business.name} — Seasonal plants for the Front Range` }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og.png'],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en" suppressHydrationWarning>
-    <head><ThemeScript /></head>
-    <body><ThemeProvider>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter />
-    </ThemeProvider></body>
-  </html>;
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>
+        <ThemeProvider>
+          <a className="skip-link" href="#main">Skip to content</a>
+          <SiteHeader />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }

@@ -1,112 +1,778 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   Fernlight Nursery — "Morning glasshouse" (light) & "Glasshouse after dusk" (dark)
+   ========================================================================== */
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
-  --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
-  --map-filter: none;
+  --paper: #F5EFE2;
+  --surface: #FBF8F1;
+  --ink: #1D2B26;
+  --muted: #5B6660;
+  --primary: #1E6455;
+  --primary-hover: #164C41;
+  --on-primary: #FFFFFF;
+  --terracotta: #B5532C;
+  --terracotta-band-bg: #B5532C;
+  --terracotta-soft: #E5A584;
+  --tag-white: #FFFDF7;
+  --tag-edge: #D9D2C3;
+  --tag-ink: #1D2B26;
+  --tag-muted: #55615B;
+  --glass: #CFE3DC;
+  --glass-glint: rgba(255, 253, 247, 0.42);
+  --sun: #E9B949;
+  --line: #CFC6B4;
+  --bench: #D4B78F;
+  --bench-dark: #B69262;
+  --bench-edge: #7A5C38;
+  --chalkboard: #1E322C;
+  --chalk-ink: #F5EFE2;
+  --soil-top: #7C634A;
+  --soil-clay: #B56947;
+  --soil-caliche: #D8CBB4;
+  --focus: #1E6455;
+  --accent-ink: #1E6455;
+  --grain-opacity: 0.045;
+  --day-only: 1;
+  --night-only: 0;
   color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
- :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
-  color-scheme: dark;
- }
+  :root:not(.light) {
+    --paper: #101A17;
+    --surface: #17241F;
+    --ink: #ECE6D8;
+    --muted: #A6B0A9;
+    --primary: #2A7A69;
+    --primary-hover: #236A5B;
+    --on-primary: #FFFFFF;
+    --terracotta: #D27A50;
+    --terracotta-band-bg: #8B3D1E;
+    --terracotta-soft: #8A4B2E;
+    --tag-white: #E8E1D0;
+    --tag-edge: #B9B1A0;
+    --tag-ink: #1D2B26;
+    --tag-muted: #4A554F;
+    --glass: #1F3A34;
+    --glass-glint: rgba(240, 199, 102, 0.08);
+    --sun: #F0C766;
+    --line: #2C3B35;
+    --bench: #4A3724;
+    --bench-dark: #382819;
+    --bench-edge: #24190F;
+    --chalkboard: #0A120F;
+    --chalk-ink: #ECE6D8;
+    --soil-top: #443528;
+    --soil-clay: #73402B;
+    --soil-caliche: #4E493E;
+    --focus: #F0C766;
+    --accent-ink: #F0C766;
+    --grain-opacity: 0.055;
+    --day-only: 0;
+    --night-only: 1;
+    color-scheme: dark;
+  }
 }
+
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --paper: #101A17;
+  --surface: #17241F;
+  --ink: #ECE6D8;
+  --muted: #A6B0A9;
+  --primary: #2A7A69;
+  --primary-hover: #236A5B;
+  --on-primary: #FFFFFF;
+  --terracotta: #D27A50;
+  --terracotta-band-bg: #8B3D1E;
+  --terracotta-soft: #8A4B2E;
+  --tag-white: #E8E1D0;
+  --tag-edge: #B9B1A0;
+  --tag-ink: #1D2B26;
+  --tag-muted: #4A554F;
+  --glass: #1F3A34;
+  --glass-glint: rgba(240, 199, 102, 0.08);
+  --sun: #F0C766;
+  --line: #2C3B35;
+  --bench: #4A3724;
+  --bench-dark: #382819;
+  --bench-edge: #24190F;
+  --chalkboard: #0A120F;
+  --chalk-ink: #ECE6D8;
+  --soil-top: #443528;
+  --soil-clay: #73402B;
+  --soil-caliche: #4E493E;
+  --focus: #F0C766;
+  --accent-ink: #F0C766;
+  --grain-opacity: 0.055;
+  --day-only: 0;
+  --night-only: 1;
   color-scheme: dark;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-display: 'Besley Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Gantari Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'Just Another Hand', cursive;
+  --radius-ui: 0.25rem;
 }
+
 @theme inline {
-  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-bg: var(--paper);
   --color-surface: var(--surface);
-  --color-ink: var(--text);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-terracotta: var(--terracotta);
+  --color-tag-white: var(--tag-white);
+  --color-tag-edge: var(--tag-edge);
+  --color-tag-ink: var(--tag-ink);
+  --color-tag-muted: var(--tag-muted);
+  --color-glass: var(--glass);
+  --color-sun: var(--sun);
   --color-line: var(--line);
+  --color-bench: var(--bench);
+  --color-bench-edge: var(--bench-edge);
+  --color-chalkboard: var(--chalkboard);
+  --color-chalk-ink: var(--chalk-ink);
+  --color-accent-ink: var(--accent-ink);
+  --color-terracotta-band: var(--terracotta-band-bg);
+  --color-terracotta-soft: var(--terracotta-soft);
 }
+
+/* Hosted Jamstacks component & toggle token bridge */
 :root {
-  --measure: 42rem;
+  --topo-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M199 190C201 192 201 195 201 197S200 202 199 205S195 210 193 211S187 214 184 215S177 214 174 213S169 210 167 209S163 207 161 207S156 206 153 206S148 204 146 202S144 198 143 196S142 192 142 190S141 186 141 183S142 178 143 176S147 172 149 171S155 169 157 168S163 166 166 165S172 165 174 165S180 168 182 170S184 174 185 176S186 180 188 181S191 183 193 185S198 188 199 190Z'/%3E%3Cpath d='M222 190C224 194 225 199 225 203S222 212 220 216S214 224 210 227S200 232 194 232S182 231 177 229S168 224 164 223S157 220 153 219S144 219 140 217S132 214 129 211S125 205 123 201S122 194 122 190S120 182 120 178S121 170 123 166S130 159 134 157S143 152 148 151S157 147 162 147S173 146 178 147S187 152 190 155S194 163 195 166S198 172 201 174S207 178 211 180S219 186 222 190Z'/%3E%3Cpath d='M244 190C248 195 249 202 248 208S245 221 241 227S232 238 226 242S212 249 204 249S187 248 180 246S167 239 162 237S152 233 146 232S133 232 127 230S115 224 111 220S106 211 104 206S103 195 102 190S100 179 100 174S101 161 104 156S112 146 118 142S131 136 138 133S152 128 159 128S174 127 181 129S194 136 198 141S203 153 206 157S209 165 213 168S224 172 229 176S241 185 244 190Z'/%3E%3Cpath d='M268 190C272 197 273 206 273 214S267 230 262 237S250 252 242 257S223 265 214 266S192 264 183 262S166 254 159 251S146 247 138 246S121 245 114 242S98 235 93 230S87 217 85 210S84 197 83 190S79 176 80 169S80 153 84 146S94 132 102 127S118 118 127 115S146 110 155 109S176 108 184 111S200 121 206 127S212 142 216 148S221 157 226 161S240 167 247 172S264 183 268 190Z'/%3E%3Cpath d='M292 190C297 199 298 210 297 220S289 239 283 248S268 265 258 271S235 282 223 283S197 281 186 278S166 269 156 266S140 262 130 260S109 258 100 255S81 245 76 239S69 222 67 214S66 198 64 190S60 173 60 164S59 144 64 135S76 118 85 112S106 101 117 97S140 90 152 90S177 90 187 94S207 107 213 114S221 132 225 139S232 150 239 154S257 161 266 167S287 181 292 190Z'/%3E%3Cpath d='M316 190C322 200 323 214 321 226S311 249 303 258S285 278 273 285S246 298 232 299S202 297 189 295S165 285 154 281S133 276 122 274S97 272 86 267S64 256 58 247S51 228 49 218S48 200 46 190S40 170 40 159S38 135 43 125S58 104 68 96S93 83 107 79S135 71 149 71S178 72 190 77S213 92 221 101S230 122 235 130S244 142 252 148S275 156 286 163S310 180 316 190Z'/%3E%3Cpath d='M341 190C348 202 348 218 345 231S333 257 323 269S301 291 288 299S257 313 241 315S207 314 192 311S164 301 151 297S127 292 114 289S84 286 72 280S48 266 41 256S34 233 32 222S31 201 29 190S21 167 20 155S17 126 22 114S38 89 51 80S80 65 96 60S129 52 145 52S180 55 193 61S219 79 228 89S238 112 245 121S256 135 266 141S293 150 306 158S335 178 341 190Z'/%3E%3Cpath d='M366 190C374 204 373 222 369 237S354 266 343 279S318 303 302 312S269 329 251 331S212 331 195 328S163 317 148 313S120 307 105 304S72 299 59 293S32 276 25 265S17 239 15 226S14 203 11 190S1 164 -1 150S-5 117 0 103S19 74 33 63S67 47 85 42S124 34 142 34S181 38 196 45S225 65 235 77S247 103 254 112S268 127 280 134S312 144 326 153S359 176 366 190Z'/%3E%3Cpath d='M392 190C399 206 398 226 393 242S374 275 361 288S333 315 316 325S279 344 260 347S217 348 198 345S162 334 145 330S113 323 96 319S59 313 45 306S16 286 9 273S2 244 -1 230S-2 204 -6 190S-19 162 -21 145S-28 108 -22 91S-1 58 15 47S54 28 75 23S118 15 139 16S182 21 199 29S231 53 241 65S255 93 264 103S280 119 294 126S331 138 348 148S384 174 392 190Z'/%3E%3Cpath d='M472 420C472 422 470 423 469 424S468 427 467 429S468 433 467 436S465 441 463 443S458 446 455 446S448 445 446 444S440 442 438 441S434 438 433 436S431 432 430 430S430 426 430 425S429 422 428 420S426 416 426 414S426 410 427 408S430 405 433 404S437 402 439 401S444 399 446 398S452 396 454 396S460 397 463 398S467 401 468 403S471 407 472 409S474 412 474 414S473 418 472 420Z'/%3E%3Cpath d='M488 420C487 423 484 425 482 428S481 432 480 435S481 443 479 447S476 456 472 459S463 464 458 464S447 463 443 462S434 458 430 455S423 450 420 447S417 441 416 438S415 431 415 428S413 423 412 420S409 414 409 410S409 403 411 400S417 395 420 393S428 390 432 388S439 384 443 383S453 379 457 379S468 380 472 382S479 387 482 391S486 397 488 401S491 407 491 410S489 417 488 420Z'/%3E%3Cpath d='M503 420C501 424 497 427 496 431S494 437 493 442S494 453 492 459S487 472 482 476S468 482 461 483S446 480 440 478S427 473 422 469S412 463 408 458S403 450 401 445S400 436 399 432S397 424 396 420S391 411 391 406S392 396 395 392S404 385 409 382S419 378 424 375S434 369 440 367S454 362 461 361S475 363 481 365S492 374 495 378S502 388 503 393S507 402 507 407S505 416 503 420Z'/%3E%3Cpath d='M518 420C516 425 511 429 509 434S507 443 506 449S508 464 505 471S499 488 492 493S474 501 465 501S445 498 437 495S421 487 414 483S401 475 396 470S388 458 386 453S385 441 383 436S380 426 379 420S374 408 374 402S376 389 379 384S391 375 397 371S410 366 417 362S430 354 438 351S455 344 464 343S483 345 491 349S504 360 509 366S516 378 519 385S522 397 522 403S520 415 518 420Z'/%3E%3Cpath d='M532 420C530 426 525 431 523 437S521 448 520 456S522 475 519 484S510 504 501 510S479 519 468 519S444 514 434 510S415 502 406 497S390 487 384 481S374 467 371 461S368 446 367 440S363 427 362 420S356 405 357 398S360 382 364 376S378 365 386 361S402 354 410 350S425 339 435 335S456 325 467 325S491 327 500 332S517 346 522 353S531 369 533 377S538 392 537 399S535 414 532 420Z'/%3E%3Cpath d='M547 420C544 427 539 433 537 440S535 454 535 463S537 486 533 496S521 520 511 527S484 537 471 537S443 530 431 526S409 516 399 510S379 499 372 492S359 477 355 469S352 452 350 444S346 428 345 420S339 403 340 394S344 376 350 368S366 356 375 351S393 342 403 337S420 324 432 319S457 307 471 306S499 309 510 314S530 332 536 341S545 360 548 370S552 388 552 396S549 413 547 420Z'/%3E%3Cpath d='M561 420C558 429 553 435 551 444S550 460 549 471S551 497 547 509S533 537 521 544S489 554 474 554S442 546 428 541S403 529 391 523S368 511 360 504S344 486 339 477S334 457 332 448S329 430 327 420S322 400 324 390S329 369 336 361S354 347 364 341S385 331 395 324S416 308 429 302S459 287 474 287S508 290 520 297S542 318 549 329S559 352 562 363S566 383 566 393S563 411 561 420Z'/%3E%3Cpath d='M575 420C573 430 568 437 566 447S565 466 565 479S566 508 561 522S544 553 530 561S495 571 477 571S441 561 426 556S397 543 384 536S357 524 347 515S328 496 323 485S317 463 315 452S312 431 310 420S306 398 308 387S314 363 322 354S343 338 354 331S376 319 388 311S411 292 426 285S460 268 478 267S516 271 530 280S554 304 562 317S572 344 575 356S580 379 580 389S578 410 575 420Z'/%3E%3Cpath d='M590 420C588 431 583 440 582 451S581 473 580 487S581 520 575 535S555 568 540 577S499 588 480 587S440 576 423 570S391 557 376 549S346 536 334 527S312 506 306 494S299 468 297 456S294 432 294 420S290 395 292 383S300 358 309 347S331 330 343 322S367 307 380 298S406 275 422 267S462 248 481 247S524 253 540 262S567 291 575 305S585 335 588 349S593 374 594 386S592 409 590 420Z'/%3E%3Cpath d='M605 420C604 432 599 442 598 455S598 480 596 495S597 532 589 548S567 584 549 593S504 604 483 603S440 591 420 584S385 570 368 563S334 550 320 540S295 517 288 503S281 474 279 460S277 433 277 420S274 393 277 379S287 352 296 341S320 321 333 312S358 295 373 284S401 258 419 249S463 227 485 227S533 234 550 245S578 277 587 294S597 328 601 343S606 370 607 383S607 408 605 420Z'/%3E%3Cpath d='M621 420C620 433 616 445 614 459S614 486 613 504S612 544 603 561S577 599 558 609S509 620 486 618S439 605 418 598S379 584 361 576S322 563 307 552S278 527 270 513S262 480 261 464S261 435 261 420S260 390 263 376S274 347 283 334S309 313 322 302S349 282 365 270S395 241 416 230S464 206 488 206S541 215 560 228S590 265 599 283S609 320 613 336S619 366 621 380S622 407 621 420Z'/%3E%3C/svg%3E");
+  --measure: 44rem;
   --jamstacks-font-family: var(--font-sans);
-  --jamstacks-color-text: var(--text);
+  --jamstacks-color-text: var(--ink);
   --jamstacks-color-background: var(--surface);
-  --jamstacks-color-primary: var(--accent);
+  --jamstacks-color-primary: var(--primary);
   --jamstacks-color-border: var(--line);
   --jamstacks-color-muted: var(--muted);
-  --jamstacks-color-link: var(--accent-ink);
+  --jamstacks-color-link: var(--primary);
   --jamstacks-border-radius: var(--radius-ui);
   --jamstacks-control-height: 2.75rem;
   --jamstacks-spacing: 1rem;
   --jamstacks-form-max-width: 40rem;
-  --jamstacks-toggle-color: var(--text);
-  --jamstacks-toggle-dark-color: var(--text);
+  --jamstacks-toggle-color: var(--ink);
+  --jamstacks-toggle-dark-color: var(--ink);
   --jamstacks-toggle-border: var(--line);
   --jamstacks-toggle-background: var(--surface);
   --jamstacks-toggle-dark-background: var(--surface);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
-  a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 2rem;
+    accent-color: var(--primary);
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /* Subtle fine paper grain over paper surfaces via inline SVG feTurbulence */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  main {
+    min-height: 65vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  [aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap {
+  width: min(100% - 2rem, 78rem);
+  margin-inline: auto;
+}
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
-  .skip-link:focus { top: 1rem; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.35rem;
+    border: 1.5px solid var(--primary);
+    border-radius: var(--radius-ui);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  }
+
+  .button:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    text-decoration: none;
+  }
+
+  .button-lg {
+    min-height: 3.25rem;
+    padding: 0.8rem 1.6rem;
+    font-size: 1.02rem;
+  }
+
+  .button-quiet {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  .button-quiet:hover {
+    background: var(--glass);
+    border-color: var(--primary);
+  }
+
+  .button-terracotta {
+    background: var(--tag-white);
+    color: var(--tag-ink);
+    border-color: var(--tag-edge);
+  }
+
+  .button-terracotta:hover {
+    background: var(--surface);
+    border-color: var(--ink);
+  }
+
+  .text-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+
+  :root.dark .text-link {
+    color: var(--sun);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .text-link {
+      color: var(--sun);
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  /* A tiny terracotta stake-tag tick before each eyebrow */
+  .eyebrow::before {
+    content: '';
+    flex: none;
+    width: 0.55rem;
+    height: 0.85rem;
+    background: var(--terracotta);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -8rem;
+    padding: 0.75rem 1rem;
+    z-index: 200;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-ui);
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* ---- Hero plate: painted glasshouse, theme-matched layers ---- */
+  .plate-dark { display: none; }
+  :root.dark .plate-light { display: none; }
+  :root.dark .plate-dark { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .plate-light { display: none; }
+    :root:not(.light) .plate-dark { display: block; }
+  }
+
+  /* Dissolve the plate's paper edges into the page (stacked on small screens) */
+  .plate-fade {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 14%, #000 80%, transparent 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .plate-fade {
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, transparent 22%, #000 46%),
+        linear-gradient(to bottom, transparent 0%, #000 10%, #000 86%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, transparent 22%, #000 46%),
+        linear-gradient(to bottom, transparent 0%, #000 10%, #000 86%, transparent 100%);
+      mask-composite: intersect;
+    }
+  }
+
+  /* Soft-edged plate: paper margins dissolve into the section */
+  .plate-soft {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Hero stage: paper with a warm morning glow (light) / lamp glow (dark) behind the copy */
+  .hero-stage {
+    background:
+      radial-gradient(ellipse 60% 70% at 18% 45%, color-mix(in srgb, var(--sun) 14%, transparent), transparent 70%),
+      var(--paper);
+  }
+
+  /* ---- Background decoration: elevation contour lines (5,280 ft survey map) ---- */
+  .topo-deco {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .topo-deco::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--ink);
+    opacity: var(--topo-opacity, 0.07);
+    -webkit-mask-image: var(--topo-svg);
+    mask-image: var(--topo-svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: var(--topo-size, 640px);
+    mask-size: var(--topo-size, 640px);
+    -webkit-mask-position: var(--topo-pos, right -120px top -80px);
+    mask-position: var(--topo-pos, right -120px top -80px);
+  }
+
+  .topo-left { --topo-pos: left -180px top -60px; }
+  .topo-bottom-left { --topo-pos: left -160px bottom -140px; }
+
+  /* Pressed-paper surface band for alternate sections */
+  .surface-band {
+    background-color: var(--surface);
+  }
+
+  /* Glasshouse pane bay: tall panes + a slanted glint behind the bench */
+  .glasshouse-bay {
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(112deg, transparent 0%, transparent 56%, var(--glass-glint) 60%, transparent 66%),
+      repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(16.666% - 1px),
+        color-mix(in srgb, var(--primary) 18%, transparent) calc(16.666% - 1px),
+        color-mix(in srgb, var(--primary) 18%, transparent) 16.666%
+      );
+  }
+
+  /* Ink botanical sprigs placed in section corners */
+  .sprig {
+    position: absolute;
+    pointer-events: none;
+    color: var(--primary);
+    opacity: 0.22;
+  }
+
+  :root.dark .sprig { color: var(--sun); opacity: 0.16; }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .sprig { color: var(--sun); opacity: 0.16; }
+  }
+
+  /* Handwritten grease-pencil annotation */
+  .pencil-note {
+    font-family: var(--font-hand);
+    color: var(--terracotta);
+    line-height: 1;
+  }
+
+  /* Cedar slat bench shelf texture */
+  .cedar-slat-band {
+    background-color: var(--bench);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 22px,
+      color-mix(in srgb, var(--bench-edge) 28%, transparent) 22px,
+      color-mix(in srgb, var(--bench-edge) 28%, transparent) 24px
+    );
+    border-top: 2px solid var(--bench-edge);
+    border-bottom: 4px solid var(--bench-edge);
+  }
+
+  .bench-shelf-plank {
+    height: 1.15rem;
+    background: linear-gradient(to bottom, var(--bench) 0%, var(--bench-dark) 62%, var(--bench-edge) 100%);
+    box-shadow: 0 10px 18px -6px rgba(16, 26, 23, 0.32);
+    border-top: 1.5px solid var(--bench-edge);
+  }
+
+  /* Full-bleed terracotta band with subtle stipple */
+  .terracotta-band {
+    background-color: var(--terracotta-band-bg);
+    color: #FFFDF7;
+    background-image: radial-gradient(rgba(29, 43, 38, 0.14) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  /* Chalkboard surface for yard hours A-frame and hanging open-now sign */
+  .chalkboard-frame {
+    background-color: var(--chalkboard);
+    color: var(--chalk-ink);
+    border: 6px solid var(--bench-edge);
+    box-shadow: inset 0 0 0 1.5px rgba(245, 239, 226, 0.22), 0 12px 24px -12px rgba(16, 26, 23, 0.45);
+  }
+
+  /* Carbon-copy delivery docket paper */
+  .docket-paper {
+    background-color: var(--tag-white);
+    color: var(--tag-ink);
+    border: 1.5px solid var(--tag-edge);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(30, 100, 85, 0.12) 35px,
+      rgba(30, 100, 85, 0.12) 36px
+    );
+  }
+
+  /* Torn docket stub on Home */
+  .docket-stub {
+    background-color: var(--tag-white);
+    color: var(--tag-ink);
+    border: 1.5px solid var(--tag-edge);
+    border-left: 4px dashed var(--terracotta);
+    box-shadow: 0 8px 18px -10px rgba(16, 26, 23, 0.35);
+  }
+
+  /* Signature Stake Tag card */
+  .stake-tag-card {
+    --tag-tilt: -1.4deg;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    transform: rotate(var(--tag-tilt));
+    transform-origin: 50% 92%;
+  }
+
+  .stake-tag-card:nth-child(even) {
+    --tag-tilt: 1.3deg;
+  }
+
+  .stake-tag-card:nth-child(3n) {
+    --tag-tilt: -0.7deg;
+  }
+
+  .stake-tag-card:hover,
+  .stake-tag-card:focus-within {
+    transform: rotate(0deg) translateY(-4px);
+  }
+
+  .stake-tag-body {
+    background-color: var(--tag-white);
+    color: var(--tag-ink);
+    border: 1.5px solid var(--tag-edge);
+    border-radius: 0.75rem 0.75rem 0.25rem 0.25rem;
+    box-shadow: 0 6px 14px -8px rgba(16, 26, 23, 0.28);
+    position: relative;
+  }
+
+  /* Pointed stake neck entering the soil */
+  .stake-tag-neck {
+    width: 1.75rem;
+    height: 1.15rem;
+    margin-inline: auto;
+    background-color: var(--tag-white);
+    border-left: 1.5px solid var(--tag-edge);
+    border-right: 1.5px solid var(--tag-edge);
+    clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+    margin-top: -1px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Grease-pencil strike-through for sold-out items */
+  .pencil-strike {
+    position: relative;
+    display: inline-block;
+  }
+
+  .pencil-strike::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 52%;
+    height: 2.5px;
+    background: var(--terracotta);
+    transform: rotate(-3deg);
+    border-radius: 2px;
+  }
+
+  /* Horizontal scroll-snap bench on small screens */
+  .bench-scroll {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.75rem;
+    padding-inline: 0.25rem;
+  }
+
+  .bench-scroll > * {
+    flex: 0 0 15.5rem;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 1024px) {
+    .bench-scroll {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      overflow-x: visible;
+      gap: 1rem;
+      padding-bottom: 0;
+    }
+
+    .bench-scroll > * {
+      flex: initial;
+    }
+  }
+
+  /* Tag-shaped filter chips */
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.5rem 0.5rem 0.15rem 0.15rem;
+    border: 1.5px solid var(--tag-edge);
+    background: var(--tag-white);
+    color: var(--tag-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .tag-chip:hover {
+    border-color: var(--primary);
+  }
+
+  .tag-chip[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  /* Native radio pills on potting bench finder */
+  .spot-radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-ui);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .spot-radio-label:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--glass);
+    font-weight: 600;
+  }
+
+  .spot-radio-label:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Fallback for browsers without accent-color support */
+  @supports not (accent-color: auto) {
+    .spot-radio-label input[type="radio"] {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      white-space: nowrap;
+    }
+
+    .spot-radio-label input[type="radio"] + span::before {
+      content: '';
+      display: inline-block;
+      width: 0.9rem;
+      height: 0.9rem;
+      margin-right: 0.45rem;
+      border-radius: 9999px;
+      border: 2px solid var(--muted);
+      vertical-align: -0.1rem;
+    }
+
+    .spot-radio-label input[type="radio"]:checked + span::before {
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: inset 0 0 0 2px var(--surface);
+    }
+  }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
+
+/* Day/night artwork layers */
+.art-day {
+  opacity: var(--day-only);
+  transition: opacity 260ms ease;
+}
+
+.art-night {
+  opacity: var(--night-only);
+  transition: opacity 260ms ease;
+}
+
+/* Subtle sun-shaft drift in the glasshouse hero */
+@keyframes sun-drift {
+  0%, 100% { transform: translateX(0px); opacity: 0.24; }
+  50% { transform: translateX(10px); opacity: 0.34; }
+}
+
+.sun-shaft {
+  animation: sun-drift 11s ease-in-out infinite;
+}
+
+/* Hosted Jamstacks form host & status */
 .enquiry__host { display: block; }
 .enquiry__status { margin-top: 1rem; color: var(--muted); }
 .enquiry[data-state="present"] > .enquiry__status { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .stake-tag-card {
+    transform: none !important;
+  }
 }
+
+/* Print: stake tags flatten to a clean plain list with prices & status */
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
-  a { color: inherit; }
+  body::before,
+  header nav,
+  .skip-link,
+  .enquiry,
+  button,
+  .no-print,
+  .pot-silhouette,
+  .stake-tag-neck,
+  .plate-light,
+  .plate-dark,
+  .sprig {
+    display: none !important;
+  }
+
+  .topo-deco::before {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  a {
+    color: inherit !important;
+  }
+
+  .stake-tag-card {
+    transform: none !important;
+    break-inside: avoid;
+    margin-bottom: 0.5rem;
+  }
+
+  .stake-tag-body {
+    border: 1px solid #888 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0.5rem !important;
+  }
+
+  .bench-scroll {
+    display: block !important;
+    overflow: visible !important;
+  }
 }

@@ -1,20 +1,36 @@
 import type { ReactNode } from 'react';
+import { RidgeEdge } from './artwork';
 
-/** Heading block for inner pages: eyebrow, large title (use <em> for the accent words) and a lede. */
-export function PageHead({ eyebrow, title, children, id, before }: {
-  eyebrow: string;
-  title: ReactNode;
+type PageHeadProps = {
+  eyebrow?: string;
+  title: string;
   children?: ReactNode;
-  id?: string;
-  /** Optional illustration above the eyebrow. */
-  before?: ReactNode;
-}) {
+  art?: ReactNode;
+};
+
+/** Inner-page head: pressed-paper band with survey contours, closed by the Front Range ridgeline. */
+export function PageHead({ eyebrow, title, children, art }: PageHeadProps) {
   return (
-    <header className="wrap pt-[clamp(2.5rem,6vw,4.5rem)] pb-[clamp(1.5rem,3vw,2.5rem)]">
-      {before}
-      <p className="eyebrow">{eyebrow}</p>
-      <h1 id={id} className="mt-3 mb-5 max-w-[18ch] text-[clamp(2.6rem,6.5vw,4.6rem)]">{title}</h1>
-      {children ? <div className="max-w-(--measure) text-[clamp(1.08rem,1.6vw,1.22rem)] text-muted">{children}</div> : null}
-    </header>
+    <section className="surface-band topo-deco topo-left relative overflow-hidden">
+      <div className="wrap grid items-end gap-8 pb-6 pt-12 md:grid-cols-12 md:pb-8 md:pt-16">
+        <div className={art ? 'md:col-span-7' : 'md:col-span-9'}>
+          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+          <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.025em] text-ink text-balance sm:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+          {children ? (
+            <div className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+              {children}
+            </div>
+          ) : null}
+        </div>
+        {art ? (
+          <div className="md:col-span-5 md:justify-self-end">
+            {art}
+          </div>
+        ) : null}
+      </div>
+      <RidgeEdge fill="var(--paper)" back="var(--glass)" />
+    </section>
   );
 }

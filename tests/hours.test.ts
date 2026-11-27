@@ -1,31 +1,67 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { business } from '../content/business.ts';
+import { DAYS, openingLabel, validateHours } from '../lib/hours.ts';
 
-const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
-const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
-test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
-  assert.equal(at('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
-  assert.equal(at('2026-11-17T14:00:00Z'), 'Open now · until 17:00');
-  assert.equal(at('2026-11-17T22:00:00Z'), 'Closed · opens Wednesday at 09:00');
-  assert.equal(at('2026-11-17T14:00:00Z', 'Asia/Tokyo'), 'Closed · opens Wednesday at 09:00');
+const atDenver = (isoUtc: string) =>
+  openingLabel(business.hours, 'America/Denver', new Date(isoUtc), business.specialDates);
+
+test('weekday boundaries (07:59/08:00, 17:29/17:30) and 30-minute closes-soon window in America/Denver', () => {
+  // Tuesday 2026-11-17 is MST (UTC-7): 08:00 = 15:00Z, 17:00 = 00:00Z (Nov 18), 17:30 = 00:30Z (Nov 18)
+  assert.equal(atDenver('2026-11-17T14:59:00Z'), 'Closed · opens 8 am today');
+  assert.equal(atDenver('2026-11-17T15:00:00Z'), 'Open now · until 5:30 pm');
+  assert.equal(atDenver('2026-11-17T23:59:00Z'), 'Open now · until 5:30 pm');
+  assert.equal(atDenver('2026-11-18T00:00:00Z'), 'Closes soon · 5:30 pm');
+  assert.equal(atDenver('2026-11-18T00:29:00Z'), 'Closes soon · 5:30 pm');
+  assert.equal(atDenver('2026-11-18T00:30:00Z'), 'Closed · opens 8 am Wednesday');
 });
-test('closed weekdays and week wrap find the next service', () => {
-  assert.equal(at('2026-11-16T18:00:00Z'), 'Closed · opens Tuesday at 09:00');
-  assert.equal(at('2026-11-15T23:00:00Z'), 'Closed · opens Tuesday at 09:00');
-  assert.equal(openingLabel(DAYS.map(day => ({ day })), 'UTC'), 'Closed · see opening hours');
+
+test('Sunday 10:00–16:00 and wrap to Monday 8 am', () => {
+  // Sunday 2026-11-22 is MST (UTC-7): 10:00 = 17:00Z, 15:30 = 22:30Z, 16:00 = 23:00Z
+  assert.equal(atDenver('2026-11-22T16:59:00Z'), 'Closed · opens 10 am today');
+  assert.equal(atDenver('2026-11-22T17:00:00Z'), 'Open now · until 4 pm');
+  assert.equal(atDenver('2026-11-22T22:30:00Z'), 'Closes soon · 4 pm');
+  assert.equal(atDenver('2026-11-22T23:00:00Z'), 'Closed · opens 8 am Monday');
 });
-test('missing/invalid zones stay neutral and DST changes preserve local service times', () => {
-  assert.equal(at('2026-11-17T14:00:00Z', ''), 'See opening hours');
-  assert.equal(at('2026-11-17T14:00:00Z', 'Mars/Base'), 'See opening hours');
-  assert.equal(at('2026-03-08T12:59:00Z'), 'Closed · opens today at 09:00');
-  assert.equal(at('2026-03-08T13:00:00Z'), 'Open now · until 17:00');
-  assert.equal(at('2026-11-01T13:59:00Z'), 'Closed · opens today at 09:00');
-  assert.equal(at('2026-11-01T14:00:00Z'), 'Open now · until 17:00');
+
+test('holiday special dates: Dec 24 early close, Dec 25 Christmas, Jan 1 New Year', () => {
+  // Thu 2026-12-24 (MST, UTC-7): 08:00–14:00 (15:00Z–21:00Z); next open day skips Dec 25 -> Saturday
+  assert.equal(atDenver('2026-12-24T20:29:00Z'), 'Open now · until 2 pm');
+  assert.equal(atDenver('2026-12-24T20:30:00Z'), 'Closes soon · 2 pm');
+  assert.equal(atDenver('2026-12-24T21:00:00Z'), 'Closed · opens 8 am Saturday');
+
+  // Fri 2026-12-25: closed all day
+  assert.equal(atDenver('2026-12-25T18:00:00Z'), 'Closed today for Christmas');
+
+  // Fri 2027-01-01: closed all day
+  assert.equal(atDenver('2027-01-01T18:00:00Z'), "Closed today for New Year's Day");
 });
-test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
-  assert.doesNotThrow(() => validateHours(hours));
-  for (const opens of ['24:00', '9:00', '18:00']) assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, opens } : x)), /Tuesday/);
-  assert.throws(() => validateHours(hours.slice(1)), /Monday/);
-  assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
+
+test('DST transitions in America/Denver on 2026-11-01 (fall back) and 2027-03-14 (spring forward)', () => {
+  // 2026-11-01 (Sun): clocks fall back to MST (UTC-7) at 02:00 -> 10:00 local is 17:00Z
+  assert.equal(atDenver('2026-11-01T16:59:00Z'), 'Closed · opens 10 am today');
+  assert.equal(atDenver('2026-11-01T17:00:00Z'), 'Open now · until 4 pm');
+
+  // 2027-03-14 (Sun): clocks spring forward to MDT (UTC-6) at 02:00 -> 10:00 local is 16:00Z
+  assert.equal(atDenver('2027-03-14T15:59:00Z'), 'Closed · opens 10 am today');
+  assert.equal(atDenver('2027-03-14T16:00:00Z'), 'Open now · until 4 pm');
+});
+
+test('missing/invalid zones stay neutral and invalid schedules name the weekday to fix', () => {
+  assert.equal(openingLabel(business.hours, '', new Date('2026-11-17T16:00:00Z')), 'Yard hours');
+  assert.equal(openingLabel(business.hours, 'Mars/Base', new Date('2026-11-17T16:00:00Z')), 'Yard hours');
+  assert.equal(openingLabel(DAYS.map(day => ({ day })), 'UTC', new Date('2026-11-17T16:00:00Z')), 'Closed · see yard hours');
+
+  assert.doesNotThrow(() => validateHours(business.hours, business.specialDates));
+  for (const opens of ['24:00', '9:00', '18:00']) {
+    assert.throws(
+      () => validateHours(business.hours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
+      /Tuesday/,
+    );
+  }
+  assert.throws(() => validateHours(business.hours.slice(1)), /Monday/);
+  assert.throws(
+    () => validateHours(business.hours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))),
+    /Tuesday/,
+  );
 });

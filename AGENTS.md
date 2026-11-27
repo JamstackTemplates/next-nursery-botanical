@@ -17,11 +17,14 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
-site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
-components. Put headings, calls to action, labels and captions in page order. Backing components
-own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
-for values the site reads programmatically, including contact details and structured collections.
+File ownership in this site:
+- `content/business.ts`: shared business details, weekly `hours`, `specialDates`, `currentSeason`, and enquiry tips.
+- `content/stock.ts`: seasonal stock collection (`validateStock`, `findPlantsForSpot`) — owner's most frequent edit.
+- `content/conditions.ts`, `content/calendar.ts`, `content/delivery.ts`: typed Front Range conditions, 12-month calendar, and delivery zones/rules with validators.
+- `app/page.tsx`, `app/stock/page.tsx`, `app/conditions/page.tsx`, `app/delivery/page.tsx`, `app/contact/page.tsx`, `app/not-found.tsx`: page-specific copy directly as JSX children of named React components.
+- `components/artwork.tsx`, `components/icons.tsx`, `components/stake-tag.tsx`, `components/seed-tray.tsx`, `components/stock-browser.tsx`, `components/spot-finder.tsx`, `components/visit-block.tsx`, `components/home-sections.tsx`: presentation, inline SVG art, accessibility and browser interactions.
+
+Keep typed data in `content/` for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
 fields, prices, availability and references with item-specific failures. Rename in content and
 site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
