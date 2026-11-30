@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Fernlight Nursery — "Morning glasshouse" (light) & "Glasshouse after dusk" (dark)
+   Nursery template — "Morning glasshouse" (light) & "Glasshouse after dusk" (dark)
    ========================================================================== */
 :root {
   --paper: #F5EFE2;

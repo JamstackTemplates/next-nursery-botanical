@@ -1,4 +1,5 @@
-import { business } from '../content/business.ts';
+import { business, mapAddress, serviceArea } from '../content/business.ts';
+import { mapSearchUrl } from './maps.ts';
 import { absoluteUrl } from './paths.ts';
 
 /** GardenStore schema.org JSON-LD derived directly from content/business.ts. */
@@ -13,7 +14,7 @@ export function businessStructuredData() {
       closes: entry.closes,
     }));
 
-  const specialOpeningHoursSpecification = business.specialDates.map(special => ({
+  const specialOpeningHoursSpecification = (business.hours.length ? business.specialDates : []).map(special => ({
     '@type': 'OpeningHoursSpecification',
     validFrom: special.date,
     validThrough: special.date,
@@ -29,14 +30,19 @@ export function businessStructuredData() {
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: business.locality,
-      addressRegion: business.region,
-      postalCode: business.postalCode,
-      addressCountry: 'US',
-    },
-    openingHoursSpecification,
+    ...(mapAddress ? {
+      address: {
+        '@type': 'PostalAddress',
+        ...(business.streetAddress ? { streetAddress: business.streetAddress } : {}),
+        ...(business.locality ? { addressLocality: business.locality } : {}),
+        ...(business.region ? { addressRegion: business.region } : {}),
+        ...(business.postalCode ? { postalCode: business.postalCode } : {}),
+        ...(business.country ? { addressCountry: business.country } : {}),
+      },
+      hasMap: mapSearchUrl(mapAddress),
+    } : {}),
+    ...(serviceArea ? { areaServed: serviceArea } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     ...(specialOpeningHoursSpecification.length > 0 ? { specialOpeningHoursSpecification } : {}),
   };
 }

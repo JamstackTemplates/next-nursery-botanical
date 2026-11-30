@@ -34,7 +34,7 @@ const SOIL_OPTIONS: readonly { value: SoilType; label: string }[] = [
  * Interactive "Plants for your spot" finder over the shared stock data.
  * Without JS, shows a static list of native, low-water items under "A safe place to start".
  */
-export function SpotFinder({ items }: { items: readonly StockItem[] }) {
+export function SpotFinder({ items, regional }: { items: readonly StockItem[]; regional: boolean }) {
   const [mounted, setMounted] = useState(false);
   const [light, setLight] = useState<OutdoorLight>('full-sun');
   const [water, setWater] = useState<WaterNeed>('xeric');
@@ -46,12 +46,12 @@ export function SpotFinder({ items }: { items: readonly StockItem[] }) {
   }, []);
 
   if (!mounted) {
-    const starter = starterNativePlants(items);
+    const starter = regional ? starterNativePlants(items) : items.filter(item => !item.light.includes('indoor') && item.status === 'in-stock').slice(0, 3);
     return (
       <div>
         <h3 className="font-display text-2xl font-bold text-ink">A safe place to start</h3>
         <p className="mt-2 max-w-2xl text-muted">
-          Colorado-native, low-water plants currently on the benches that handle Front Range sun and lean soil.
+          {regional ? 'Colorado-native, low-water plants for Front Range sun and lean soil.' : 'A few outdoor plants currently on the benches.'}
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {starter.map(item => (
@@ -62,7 +62,7 @@ export function SpotFinder({ items }: { items: readonly StockItem[] }) {
     );
   }
 
-  const matches = findPlantsForSpot(items, { light, water, soil });
+  const matches = findPlantsForSpot(items, { light, water, soil }, regional ? 6 : null);
 
   return (
     <div>
@@ -144,10 +144,8 @@ export function SpotFinder({ items }: { items: readonly StockItem[] }) {
 
         <p className="mt-5 border-t border-line pt-4 text-sm font-semibold text-muted" role="status" aria-live="polite">
           {matches.length === 0
-            ? 'No hardy outdoor plants on this week’s bench match that exact mix — try increasing water or ask us to source one.'
-            : matches.length === 1
-              ? '1 hardy outdoor plant matches your spot (Zone 6 or hardier).'
-              : `${matches.length} hardy outdoor plants match your spot (Zone 6 or hardier).`}
+            ? 'No outdoor plants on this week’s bench match that mix. Try another setting or ask us for suggestions.'
+            : `${matches.length} outdoor ${matches.length === 1 ? 'plant matches' : 'plants match'} your selections${regional ? ' (Zone 6 or hardier)' : ''}.`}
         </p>
       </div>
 

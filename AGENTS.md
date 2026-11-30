@@ -26,9 +26,8 @@ File ownership in this site:
 
 Keep typed data in `content/` for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
-jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
+fields, prices, availability and references with item-specific failures. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+jamstacks.siteId/cdnUrl and optional provisioningId. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 ## Styling: Tailwind CSS v4

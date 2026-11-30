@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, headline, mapAddress, serviceArea } from '../content/business.ts';
 import { calendarMonths, validateCalendar } from '../content/calendar.ts';
 import { conditions, validateConditions } from '../content/conditions.ts';
 import { deliveryRules, deliveryZones, validateDelivery } from '../content/delivery.ts';
@@ -8,9 +8,10 @@ import { findPlantsForSpot, stock, validateStock, type StockItem } from '../cont
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'locationLine', 'locality', 'region', 'postalCode'] as const) {
+  for (const key of ['name', 'introduction', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
+  assert.ok(headline.trim(), 'headline: required');
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
@@ -23,11 +24,15 @@ test('structured data is GardenStore derived from business content and escapes i
   assert.equal(schema['@type'], 'GardenStore');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
-  assert.equal(schema.address.addressLocality, 'Denver');
-  assert.equal(schema.address.addressRegion, 'CO');
-  assert.equal(schema.openingHoursSpecification.length, 7);
-  assert.equal(schema.specialOpeningHoursSpecification?.length, business.specialDates.length);
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.equal(schema.areaServed, serviceArea || undefined);
+  assert.equal(schema.address?.streetAddress, business.streetAddress || undefined);
+  assert.equal(schema.address?.addressLocality, business.locality || undefined);
+  assert.equal(schema.address?.addressRegion, business.region || undefined);
+  assert.equal(schema.address?.addressCountry, business.country || undefined);
+  assert.equal(Boolean(schema.address), Boolean(mapAddress));
+  assert.equal(schema.openingHoursSpecification?.length, business.hours.filter(day => day.opens).length || undefined);
+  assert.equal(schema.specialOpeningHoursSpecification?.length, business.specialDates.length || undefined);
 
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(value);
@@ -110,13 +115,17 @@ test('plants-for-your-spot finder matches light, up-to water, soil and zone <= 6
 
 test('delivery zones validate unique ids, positive fees and non-overlapping ranges', () => {
   assert.doesNotThrow(() => validateDelivery(deliveryZones, deliveryRules));
-  assert.throws(() => validateDelivery([...deliveryZones, deliveryZones[0]], deliveryRules), /zone-a/);
+  const fixture = [
+    { id: 'zone-a', zone: 'Near', minMiles: 0, maxMiles: 5, distanceLabel: 'up to 5 mi', feeUsd: 35, day: 'Tuesday', areas: 'Central' },
+    { id: 'zone-b', zone: 'Further', minMiles: 5, maxMiles: 10, distanceLabel: '5–10 mi', feeUsd: 55, day: 'Wednesday', areas: 'Outskirts' },
+  ];
+  assert.throws(() => validateDelivery([...fixture, fixture[0]], deliveryRules), /zone-a/);
   assert.throws(
-    () => validateDelivery(deliveryZones.map(z => (z.id === 'zone-b' ? { ...z, feeUsd: 0 } : z)), deliveryRules),
+    () => validateDelivery(fixture.map(z => (z.id === 'zone-b' ? { ...z, feeUsd: 0 } : z)), deliveryRules),
     /zone-b/,
   );
   assert.throws(
-    () => validateDelivery(deliveryZones.map(z => (z.id === 'zone-b' ? { ...z, minMiles: 4 } : z)), deliveryRules),
+    () => validateDelivery(fixture.map(z => (z.id === 'zone-b' ? { ...z, minMiles: 4 } : z)), deliveryRules),
     /zone-b/,
   );
 });

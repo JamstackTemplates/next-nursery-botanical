@@ -13,6 +13,9 @@ export interface ConditionNote {
   stratum: 'sky' | 'topsoil' | 'clay' | 'caliche';
 }
 
+/** Publish local climate advice after customising the notes, frost dates and calendar. */
+export const showLocalGuide: boolean = true;
+
 export const conditions: readonly ConditionNote[] = [
   {
     id: 'altitude-sun',

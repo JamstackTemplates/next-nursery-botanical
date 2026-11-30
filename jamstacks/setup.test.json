@@ -1,0 +1,29 @@
+{
+  "domain": "cedre-and-moss-nursery.example",
+  "values": {
+    "name": "Cèdre & Moss Nursery",
+    "description": "A Halifax garden nursery with shade plants, young trees and practical guidance for small gardens by the coast.",
+    "headline": "Plant small. Grow something wild.",
+    "introduction": "From small balconies to backyard borders, find carefully raised plants and practical advice for gardens around Halifax.",
+    "email": "plants@cedre-and-moss-nursery.example",
+    "phone": "+1 902 555 0147",
+    "serviceArea": "Halifax and Dartmouth",
+    "address": {
+      "streetAddress": "Agricola St",
+      "addressLocality": "Halifax",
+      "addressRegion": "NS",
+      "postalCode": "B3K 1X1",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "",
+      "tuesday": "10:00–18:00",
+      "wednesday": "10:00–18:00",
+      "thursday": "11:00–19:00",
+      "friday": "09:30–16:30",
+      "saturday": "09:30–14:30",
+      "sunday": ""
+    },
+    "timeZone": "America/Halifax"
+  }
+}

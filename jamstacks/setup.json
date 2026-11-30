@@ -1,0 +1,454 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Nursery name",
+        "maxLength": 100,
+        "ui": {
+          "autocomplete": "organization"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Site description",
+        "maxLength": 300,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 150,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Delivery area",
+        "maxLength": 150,
+        "description": "Towns or neighbourhoods where you deliver."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Nursery yard address",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 160,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "State, province or region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode or ZIP code",
+            "maxLength": 32,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country"
+            }
+          }
+        }
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Opening hours",
+        "additionalProperties": false,
+        "description": "Enter local hours in 24-hour time, such as 08:30–17:30. Leave closed days blank.",
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 11,
+            "format": "office-hours"
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 11,
+            "format": "office-hours"
+          }
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 100,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      }
+    },
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ]
+  },
+  "files": {
+    "components/nursery-details.tsx": "7c1f4f5dffbd8e98a452f8f81819da3deab6d57140d447e20f8c38077e0b8987",
+    "content/business.ts": "34e96e7720289f31d81432b5ba9e15aa09dbaf6b48016261a27f2fea0275a393",
+    "content/conditions.ts": "c9d234288c85e6103ad17ef09bcd270bb459303317558d986c2e440954f30bcf",
+    "content/delivery.ts": "39d403d6ba9bb7b23737b3880a55271ebecb81873927e5c4f1b5b30a64de7b4c",
+    "site.config.json": "bed5c1de9b15a19ff526c60fb483d9d50a0c0064faf65884472df88d418dbd5d"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Plants that thrive at 5,280 feet.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Seasonal stock grown and chosen for Front Range clay, sun and wind, from a glasshouse yard near the Botanic Gardens.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@next-nursery-botanical.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(303) 555-0164\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"the Denver metro area\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"York Street\\nDenver\\nCO\\n80206\\nUS\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>[^\\n]+)\\n(?<city>[^\\n]+)\\n(?<region>[^\\n]+)\\n(?<postal>[^\\n]+)\\n(?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.streetAddress",
+          "address.addressLocality",
+          "address.addressRegion",
+          "address.postalCode",
+          "address.addressCountry"
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Sa 08:00–17:30; Su 10:00–16:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Sa (?<weekday>[^;]+); Su (?<sunday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "weekday",
+          "sunday": "sunday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"Plants that thrive at 5,280 feet.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "Plants to make a garden your own."
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Seasonal stock grown and chosen for Front Range clay, sun and wind, from a glasshouse yard near the Botanic Gardens.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "Explore seasonal plants and get practical growing advice for the light, water and soil in your own garden."
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"the Denver metro area\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/business.ts",
+      "find": "[\n    { date: '2026-12-24', closed: false, opens: '08:00', closes: '14:00', note: 'Christmas Eve' },\n    { date: '2026-12-25', closed: true, note: 'Christmas' },\n    { date: '2027-01-01', closed: true, note: \"New Year's Day\" },\n  ]",
+      "whenChanged": [
+        "name",
+        "address",
+        "hours",
+        "timeZone"
+      ],
+      "replace": "[]"
+    },
+    {
+      "file": "components/nursery-details.tsx",
+      "find": "(\n  <>\n    <AddressLine>The yard on York Street, a short walk from the Denver Botanic Gardens</AddressLine>\n    <AddressLine>Denver, CO 80206</AddressLine>\n  </>\n)",
+      "whenChanged": [
+        "address"
+      ],
+      "project": {
+        "parts": [
+          "(\n  <>\n",
+          {
+            "fields": [
+              "address.streetAddress"
+            ],
+            "separator": ", ",
+            "prefix": "    <AddressLine>",
+            "suffix": "</AddressLine>\n"
+          },
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode"
+            ],
+            "separator": ", ",
+            "prefix": "    <AddressLine>",
+            "suffix": "</AddressLine>\n"
+          },
+          {
+            "fields": [
+              "address.addressCountry"
+            ],
+            "separator": ", ",
+            "prefix": "    <AddressLine>",
+            "suffix": "</AddressLine>\n"
+          },
+          "  </>\n)"
+        ],
+        "unlessEmpty": [
+          "address.streetAddress",
+          "address.addressLocality",
+          "address.addressRegion",
+          "address.postalCode",
+          "address.addressCountry"
+        ],
+        "empty": "null"
+      }
+    },
+    {
+      "file": "content/conditions.ts",
+      "find": "export const showLocalGuide: boolean = true;",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "export const showLocalGuide: boolean = false;"
+    },
+    {
+      "file": "content/delivery.ts",
+      "find": "[\n  {\n    id: 'zone-a',\n    zone: 'Central',\n    minMiles: 0,\n    maxMiles: 5,\n    distanceLabel: 'up to 5 mi',\n    feeUsd: 35,\n    day: 'Tuesday and Friday',\n    areas: 'Cheesman Park, Capitol Hill, Park Hill, Washington Park',\n  },\n  {\n    id: 'zone-b',\n    zone: 'Metro',\n    minMiles: 5,\n    maxMiles: 12,\n    distanceLabel: '5–12 mi',\n    feeUsd: 55,\n    day: 'Wednesday',\n    areas: 'Lakewood, Englewood, Aurora, Wheat Ridge',\n  },\n  {\n    id: 'zone-c',\n    zone: 'Outer metro',\n    minMiles: 12,\n    maxMiles: 25,\n    distanceLabel: '12–25 mi',\n    feeUsd: 85,\n    day: 'Thursday',\n    areas: 'Arvada, Littleton, Centennial, Thornton',\n  },\n]",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "[]"
+    }
+  ]
+}

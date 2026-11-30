@@ -12,6 +12,8 @@ import { business } from '../content/business';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
+const socialImage = site.url ? `${site.url}/og.png` : undefined;
+
 export const metadata: Metadata = {
   title: { default: business.name, template: `%s — ${business.name}` },
   description: site.description || business.introduction,
@@ -21,11 +23,13 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: business.name,
     description: site.description || business.introduction,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: `${business.name} — Seasonal plants for the Front Range` }],
+    ...(socialImage ? {
+      images: [{ url: socialImage, width: 1200, height: 630, alt: `${business.name} — Seasonal plants and nursery stock` }],
+    } : {}),
   },
   twitter: {
-    card: 'summary_large_image',
-    images: ['/og.png'],
+    card: socialImage ? 'summary_large_image' : 'summary',
+    ...(socialImage ? { images: [socialImage] } : {}),
   },
 };
 

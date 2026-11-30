@@ -32,7 +32,7 @@ export function FernlightMark({ size = 34 }: { size?: number }) {
 }
 
 export const HERO_PLATE_ALT =
-  'Painted botanical plate of the Fernlight glasshouse: a cedar potting bench crowded with terracotta pots of penstemon, agastache, blue grama, columbine, yucca, rabbitbrush, succulents and a small blue spruce, each with a white stake tag, a zinc watering can on the gravel, and the snow-capped Front Range beyond the glass.';
+  'Painted botanical plate of a glasshouse: a cedar potting bench crowded with terracotta pots of penstemon, agastache, blue grama, columbine, yucca, rabbitbrush, succulents and a small blue spruce, each with a white stake tag, a zinc watering can on the gravel, and snow-capped mountains beyond the glass.';
 
 type ThemedImageProps = {
   name: string;
@@ -374,7 +374,7 @@ export function DeliveryTruckArt({ className = '' }: { className?: string }) {
       viewBox="0 0 420 200"
       fill="none"
       role="img"
-      aria-label="Fernlight Nursery flatbed truck carrying a balled-and-burlapped bur oak and crates of potted stock."
+      aria-label="Nursery flatbed truck carrying a balled-and-burlapped bur oak and crates of potted stock."
       className={className}
     >
       {/* Road baseline */}
@@ -424,14 +424,14 @@ export function DeliveryTruckArt({ className = '' }: { className?: string }) {
   );
 }
 
-/** Three concentric delivery zone rings around the York Street glasshouse pin (not a map). */
+/** Schematic delivery rings around the nursery yard. */
 export function ZoneRingsArt({ className = '' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 320 320"
       fill="none"
       role="img"
-      aria-label="Concentric distance rings from the York Street glasshouse: Zone A up to 5 miles, Zone B 5 to 12 miles, and Zone C 12 to 25 miles."
+      aria-label="Illustrated delivery rings around a nursery yard."
       className={className}
     >
       {/* Outer ring: Zone C (25 mi) */}
@@ -452,10 +452,10 @@ export function ZoneRingsArt({ className = '' }: { className?: string }) {
 
       {/* Ring labels */}
       <g fill="var(--ink)" fontSize="11" fontWeight="700" textAnchor="middle">
-        <text x="160" y="122">ZONE A · 5 MI</text>
-        <text x="160" y="76">ZONE B · 12 MI</text>
-        <text x="160" y="34">ZONE C · 25 MI</text>
-        <text x="160" y="194" fontSize="10" fill="var(--muted)">YORK ST YARD</text>
+        <text x="160" y="122">INNER RING</text>
+        <text x="160" y="76">MIDDLE RING</text>
+        <text x="160" y="34">OUTER RING</text>
+        <text x="160" y="194" fontSize="10" fill="var(--muted)">NURSERY YARD</text>
       </g>
     </svg>
   );

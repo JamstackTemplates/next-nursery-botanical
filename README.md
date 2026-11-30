@@ -15,6 +15,12 @@ A static Next.js website for **Fernlight Nursery**, an independent plant nursery
 
 ## Make it yours (owner editing guide)
 
+The Jamstacks setup form sets the nursery name, site description, homepage headline and introduction,
+public email, phone, yard address, opening hours, delivery area and time zone. When the address or
+delivery area changes, the generated site uses the general plant finder and delivery enquiries. Add
+your own delivery zones in $content/delivery.ts$. Update $content/conditions.ts$, $content/calendar.ts$
+and the regional copy in $app/page.tsx$ and $app/conditions/page.tsx$ before turning $showLocalGuide$ on.
+
 | File | Owns |
 | --- | --- |
 | `content/stock.ts` | **Most frequent edit:** seasonal plants, `status` (`in-stock` \| `low` \| `arriving` \| `sold-out`), `priceUsd`, `arriving` ISO dates, `featured` (exactly 6), care glyphs and grower notes |
@@ -29,6 +35,10 @@ A static Next.js website for **Fernlight Nursery**, an independent plant nursery
 | `public/soil-light.webp`, `public/soil-dark.webp` | The painted Front Range soil-profile plate (660×1092) on Home and Local conditions. Replace both together; alt text is `SOIL_PLATE_ALT` and the stratum legend is `SOIL_LAYERS` in `components/artwork.tsx` |
 | `lib/structured-data.ts` | `GardenStore` schema.org JSON-LD derived from `content/business.ts` |
 | `app/sitemap.ts` | Public routes list |
+
+For direct hours edits, use same-day local intervals such as $Mo-Sa 08:00–17:30; Su 10:00–16:00$.
+An empty schedule hides the hours board. For direct address edits, update both $postalAddress$
+and the visible $yardAddress$.
 
 ### Common edit example: marking a plant sold out
 

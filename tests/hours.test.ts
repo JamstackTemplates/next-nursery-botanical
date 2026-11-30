@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, validateHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, weeklyHoursLabel, type SpecialDate } from '../lib/hours.ts';
 
+const hours = parseOpeningHours('Mo-Sa 08:00–17:30; Su 10:00–16:00');
+const specialDates: SpecialDate[] = [
+  { date: '2026-12-24', closed: false, opens: '08:00', closes: '14:00', note: 'Christmas Eve' },
+  { date: '2026-12-25', closed: true, note: 'Christmas' },
+  { date: '2027-01-01', closed: true, note: "New Year's Day" },
+];
 const atDenver = (isoUtc: string) =>
-  openingLabel(business.hours, 'America/Denver', new Date(isoUtc), business.specialDates);
+  openingLabel(hours, 'America/Denver', new Date(isoUtc), specialDates);
 
 test('weekday boundaries (07:59/08:00, 17:29/17:30) and 30-minute closes-soon window in America/Denver', () => {
   // Tuesday 2026-11-17 is MST (UTC-7): 08:00 = 15:00Z, 17:00 = 00:00Z (Nov 18), 17:30 = 00:30Z (Nov 18)
@@ -48,20 +53,27 @@ test('DST transitions in America/Denver on 2026-11-01 (fall back) and 2027-03-14
 });
 
 test('missing/invalid zones stay neutral and invalid schedules name the weekday to fix', () => {
-  assert.equal(openingLabel(business.hours, '', new Date('2026-11-17T16:00:00Z')), 'Yard hours');
-  assert.equal(openingLabel(business.hours, 'Mars/Base', new Date('2026-11-17T16:00:00Z')), 'Yard hours');
+  assert.equal(openingLabel(hours, '', new Date('2026-11-17T16:00:00Z')), 'Yard hours');
+  assert.equal(openingLabel(hours, 'Mars/Base', new Date('2026-11-17T16:00:00Z')), 'Yard hours');
   assert.equal(openingLabel(DAYS.map(day => ({ day })), 'UTC', new Date('2026-11-17T16:00:00Z')), 'Closed · see yard hours');
 
-  assert.doesNotThrow(() => validateHours(business.hours, business.specialDates));
+  assert.doesNotThrow(() => validateHours(hours, specialDates));
   for (const opens of ['24:00', '9:00', '18:00']) {
     assert.throws(
-      () => validateHours(business.hours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
+      () => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),
       /Tuesday/,
     );
   }
-  assert.throws(() => validateHours(business.hours.slice(1)), /Monday/);
+  assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(
-    () => validateHours(business.hours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))),
+    () => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))),
     /Tuesday/,
   );
+});
+
+test('footer hours group only adjacent days and omit a missing schedule', () => {
+  assert.equal(weeklyHoursLabel(hours), 'Mon–Sat 8 am–5:30 pm · Sun 10 am–4 pm');
+  assert.equal(weeklyHoursLabel(parseOpeningHours('Mo 09:00–17:00; We 09:00–17:00')), 'Mon 9 am–5 pm · Wed 9 am–5 pm');
+  assert.equal(weeklyHoursLabel(parseOpeningHours('')), '');
+  assert.equal(openingLabel([], 'America/Halifax'), 'Yard hours');
 });

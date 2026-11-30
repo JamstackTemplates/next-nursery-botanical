@@ -24,6 +24,26 @@ export interface SpecialDate {
   note: string;
 }
 
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const CLOCK = /^([01]\d|2[0-3]):[0-5]\d$/;
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const CLOSES_SOON_MINUTES = 30;
@@ -37,6 +57,24 @@ export function formatClock12(hhmm: string): string {
   const period = hour24 >= 12 ? 'pm' : 'am';
   const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
   return minute === 0 ? `${hour12} ${period}` : `${hour12}:${String(minute).padStart(2, '0')} ${period}`;
+}
+
+/** Condense adjacent days with the same hours for the footer. */
+export function weeklyHoursLabel(hours: readonly OpeningHours[]): string {
+  const groups: { first: number; last: number; time: string }[] = [];
+  for (const { day, opens, closes } of hours) {
+    if (!opens || !closes) continue;
+    const index = DAYS.indexOf(day);
+    const time = formatClock12(opens) + '–' + formatClock12(closes);
+    const previous = groups.at(-1);
+    if (previous?.time === time && previous.last === index - 1) previous.last = index;
+    else groups.push({ first: index, last: index, time });
+  }
+  return groups.map(({ first, last, time }) => {
+    const start = DAYS[first].slice(0, 3);
+    const end = first === last ? '' : '–' + DAYS[last].slice(0, 3);
+    return start + end + ' ' + time;
+  }).join(' · ');
 }
 
 function isValidIsoDate(value: string): boolean {
@@ -112,7 +150,7 @@ export function openingState(
   specialDates: readonly SpecialDate[] = [],
 ): OpenState {
   const fallback: OpenState = { status: 'neutral', label: 'Yard hours' };
-  if (!timeZone) return fallback;
+  if (!timeZone || !hours.length) return fallback;
   validateHours(hours, specialDates);
 
   let parts: Intl.DateTimeFormatPart[];

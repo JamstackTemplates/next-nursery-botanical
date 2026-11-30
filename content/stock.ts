@@ -412,17 +412,18 @@ export function formatArrivingDate(iso: string): string {
   }).format(date);
 }
 
-/** Find outdoor Front Range plants (minZone <= 6) matching light, up-to water need, and soil. */
+/** Find outdoor plants matching light, water and soil, with an optional hardiness limit. */
 export function findPlantsForSpot(
   items: readonly StockItem[],
   criteria: { light: OutdoorLight; water: WaterNeed; soil: SoilType },
+  maxZone: number | null = 6,
 ): StockItem[] {
   const maxWater = WATER_ORDER[criteria.water];
   const matches = items.filter(
     item =>
       !item.light.includes('indoor') &&
       item.minZone !== undefined &&
-      item.minZone <= 6 &&
+      (maxZone === null || item.minZone <= maxZone) &&
       item.light.includes(criteria.light) &&
       WATER_ORDER[item.water] <= maxWater &&
       item.soils.includes(criteria.soil),

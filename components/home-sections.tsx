@@ -26,14 +26,11 @@ function HeroRoot({ children }: ContentProps) {
       <div className="wrap relative z-10 lg:grid lg:min-h-[clamp(36rem,50vw,52rem)] lg:grid-cols-12 lg:items-center">
         <div className="pb-2 pt-8 sm:pt-12 lg:col-span-5 lg:pb-28 lg:pt-10">
           {/* Hanging open-now chalkboard sign */}
-          <div className="mb-5 -mt-2 sm:-mt-4">
-            <OpenBadge
-              hours={business.hours}
-              specialDates={business.specialDates}
-              timeZone={business.timeZone}
-              variant="sign"
-            />
-          </div>
+          {business.hours.length > 0 && (
+            <div className="mb-5 -mt-2 sm:-mt-4">
+              <OpenBadge hours={business.hours} specialDates={business.specialDates} variant="sign" />
+            </div>
+          )}
           {children}
         </div>
       </div>
@@ -61,14 +58,14 @@ function HeroNote({ children }: ContentProps) {
 
 function HeroHeading({ children }: ContentProps) {
   return (
-    <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.0] tracking-[-0.025em] text-ink text-balance sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]">
+    <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.0] tracking-[-0.025em] wrap-anywhere text-ink text-balance sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]">
       {children}
     </h1>
   );
 }
 
 function HeroIntroduction({ children }: ContentProps) {
-  return <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">{children}</p>;
+  return <p className="mt-5 max-w-md text-base leading-relaxed whitespace-pre-line text-muted sm:text-lg">{children}</p>;
 }
 
 function HeroActions({ children }: ContentProps) {

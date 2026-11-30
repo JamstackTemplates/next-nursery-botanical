@@ -61,9 +61,10 @@ function SeedlingGlyph({ monthNumber }: { monthNumber: number }) {
  */
 export function SeedTrayCalendar({ months, staticSeason, timeZone, detailed = false }: SeedTrayProps) {
   const [currentMonth, setCurrentMonth] = useState<number | null>(null);
-  const zone = site.timeZone || timeZone || 'America/Denver';
+  const zone = site.timeZone || timeZone;
 
   useEffect(() => {
+    if (!zone) return;
     try {
       const m = Number(
         new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'numeric' }).format(new Date()),

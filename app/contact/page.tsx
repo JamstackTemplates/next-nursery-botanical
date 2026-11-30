@@ -25,7 +25,7 @@ export default function ContactPage() {
 
       <div className="wrap grid gap-10 py-12 lg:grid-cols-12">
         {/* Left column: useful to include tag list, always-visible email, phone & visit block */}
-        <aside aria-label="Contact details and yard hours" className="grid content-start gap-8 lg:col-span-5">
+        <aside aria-label="Contact and visit details" className="grid content-start gap-8 lg:col-span-5">
           <div className="stake-tag-body p-6">
             <h2 className="font-display text-lg font-bold text-tag-ink">Useful to include</h2>
             <p className="mt-1 text-xs text-tag-muted">
@@ -71,7 +71,7 @@ export default function ContactPage() {
           <div className="rounded-lg border-2 border-bench-edge/40 bg-surface p-6 shadow-sm sm:p-8">
             <h2 className="font-display text-2xl font-extrabold text-ink">Send an enquiry</h2>
             <p className="mt-2 text-sm text-muted">
-              Checking bench availability, asking us to set a plant aside, sourcing a size or arranging Denver delivery
+              Checking bench availability, asking us to set a plant aside, sourcing a size or asking about delivery
               all start here. Nothing is reserved or scheduled until we confirm by email.
             </p>
 

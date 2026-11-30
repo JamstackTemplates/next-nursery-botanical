@@ -1,3 +1,4 @@
+import { showLocalGuide } from '../content/conditions';
 import { formatArrivingDate, formatPrice, type StockItem } from '../content/stock';
 import { PlantPotSilhouette } from './artwork';
 import { ColumbineIcon, LightGlyph, SnowflakeIcon, WaterDropsIcon } from './icons';
@@ -56,7 +57,7 @@ export function StakeTag({ item, compact = false }: { item: StockItem; compact?:
         {/* Care glyphs */}
         <div
           className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-y border-tag-edge/80 py-1.5 text-xs text-tag-ink"
-          aria-label={`Care: ${item.light.map(l => LIGHT_LABELS[l]).join(' or ')}, ${item.water} water${item.minZone ? `, hardy to zone ${item.minZone}` : ''}${item.native ? ', Colorado native' : ''}`}
+          aria-label={`Care: ${item.light.map(l => LIGHT_LABELS[l]).join(' or ')}, ${item.water} water${item.minZone ? `, hardy to zone ${item.minZone}` : ''}${item.native && showLocalGuide ? ', Colorado native' : ''}`}
         >
           <span className="inline-flex items-center gap-1" title={item.light.map(l => LIGHT_LABELS[l]).join(' / ')}>
             {item.light.map(level => (
@@ -72,7 +73,7 @@ export function StakeTag({ item, compact = false }: { item: StockItem; compact?:
               <span>Z{item.minZone}</span>
             </span>
           ) : null}
-          {item.native ? (
+          {item.native && showLocalGuide ? (
             <span className="inline-flex items-center gap-0.5 font-semibold text-primary" title="Colorado native">
               <ColumbineIcon size={14} />
               <span>Native</span>

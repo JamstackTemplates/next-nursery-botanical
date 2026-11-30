@@ -9,7 +9,7 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Seasonal stock',
-  description: `Current ${business.currentSeason.label.toLowerCase()} benches at Fernlight Nursery: native grasses, perennials, shrubs, trees, bulbs and houseplants for Denver gardens.`,
+  description: `Current ${business.currentSeason.label.toLowerCase()} benches at ${business.name}: grasses, perennials, shrubs, trees, bulbs and houseplants.`,
   alternates: { canonical: absoluteUrl('/stock/') },
 };
 

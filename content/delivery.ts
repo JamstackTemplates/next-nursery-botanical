@@ -3,9 +3,9 @@ export interface DeliveryZone {
   id: string;
   /** Zone display name. */
   zone: string;
-  /** Inclusive lower distance bound in miles from the York Street yard. */
+  /** Inclusive lower distance bound in miles from the nursery yard. */
   minMiles: number;
-  /** Inclusive upper distance bound in miles from the York Street yard. */
+  /** Inclusive upper distance bound in miles from the nursery yard. */
   maxMiles: number;
   /** Readable distance label shown on the docket. */
   distanceLabel: string;
@@ -60,7 +60,6 @@ export const deliveryRules: readonly string[] = [
 
 export function validateDelivery(zones: readonly DeliveryZone[], rules: readonly string[]): void {
   const seen = new Set<string>();
-  if (zones.length === 0) throw new Error('delivery: at least one zone is required');
 
   for (const z of zones) {
     if (!z.id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(z.id)) {
